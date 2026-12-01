@@ -1,0 +1,9 @@
+{
+  "name": "barcode_scan",
+  "version": "3.0.1",
+  "description": "HarmonyOS adaptation of barcode_scan - a Flutter plugin for scanning 2D barcodes and QRCodes via camera.",
+  "main": "index.ets",
+  "author": "",
+  "license": "MIT",
+  "dependencies": {}
+}

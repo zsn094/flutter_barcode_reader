@@ -1,0 +1,10 @@
+{
+  "module": {
+    "name": "barcode_scan",
+    "type": "har",
+    "deviceTypes": [
+      "default",
+      "tablet"
+    ]
+  }
+}

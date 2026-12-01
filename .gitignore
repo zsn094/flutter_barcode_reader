@@ -9,3 +9,9 @@ ios/.generated/
 packages
 pubspec.lock
 example/ios/Podfile.lock
+
+# hmos-library-adapter-executer: 适配时按平台注入的技能（symlink 指向包内，勿提交）
+.claude/skills/
+
+# hmos-library-adapter-executer: 适配时按平台注入的共享规则（勿提交）
+.claude/CLAUDE.md

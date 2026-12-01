@@ -83,6 +83,26 @@ To use on iOS, you must add the the camera usage description to your Info.plist
 ```
 
 
+### HarmonyOS (OpenHarmony)
+
+This repository includes a HarmonyOS (OpenHarmony) adaptation. On HarmonyOS the plugin uses the system Scan Kit default scan page (`scanBarcode.startScanForResult`), so camera permission is handled inside the system scan page — no `ohos.permission.CAMERA` declaration is required.
+
+Add the dependency to your `pubspec.yaml`:
+
+```yaml
+dependencies:
+    barcode_scan: any
+```
+
+The `example/ohos` module is a runnable demo (call `BarcodeScanner.scan` / `BarcodeScanner.numberOfCameras`).
+
+## HarmonyOS adaptation — known issues
+
+- ⚠️ **API level guard**: `scanCore.isDefaultScanSupported()` only exists from API 26, while the `example/ohos` baseline declares API 12. On devices running API 12–25 the main scan flow may throw before scanning. A runtime guard (try/catch, or raising `compatibleSdkVersion`) is pending.
+- `strings` / `autoEnableFlash` / `useCamera` / `android` options are not honored by the default scan page (they would require `customScan` + XComponent).
+- `interleaved2of5` maps to `ITF14_CODE` (not a strict 1:1 equivalent).
+- `requestCameraPermission` always returns `false` and the permission EventChannel never emits on HarmonyOS (no-op, same as iOS).
+
 ## Usage
 
 ```dart
